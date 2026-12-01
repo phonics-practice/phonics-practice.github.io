@@ -14,10 +14,11 @@ h1{font-size:20px;font-weight:400;margin:2px 0 8px;color:var(--muted);flex:none}
 .tab{flex:1 1 30%;padding:9px 4px;border:1.5px solid var(--dieb);background:var(--card);border-radius:12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--dieb);transition:transform .08s,box-shadow .08s}
 .tab.on{background:var(--lit);border-color:var(--litb);transform:translateY(3px);box-shadow:0 1px 0 var(--litb)}
 .ins{font-size:17px;color:var(--muted);margin:2px 2px 8px;flex:none}
-#list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:2px 0 6px}
-#list::before{content:'';margin-top:auto}
-.row{flex:none;background:var(--card);border-radius:16px;padding:12px 12px;margin-bottom:10px;box-shadow:0 2px 0 #e6dcc4,0 6px 14px rgba(120,100,60,.10);animation:up .45s cubic-bezier(.2,.8,.2,1);text-align:center}
-@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+#list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;padding:2px 0 6px}
+.slot{flex:none;overflow:hidden;transition:height .42s cubic-bezier(.25,.8,.25,1)}
+.slot.done{overflow:visible}
+.row{flex:none;background:var(--card);border-radius:16px;padding:12px 12px;margin-bottom:10px;box-shadow:0 2px 0 #e6dcc4,0 6px 14px rgba(120,100,60,.10);animation:up .5s ease-out;text-align:center}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .en{display:inline-block;font-size:clamp(20px,5.6vw,28px);padding:.12em .55em .16em;border-radius:12px;cursor:pointer;background:linear-gradient(180deg,#fffdf6,#fbeccb);border:2px solid #e3c98f;box-shadow:0 5px 0 #d6b56f;transition:transform .08s,box-shadow .08s,background .2s}
 .en:active{transform:translateY(4px);box-shadow:0 1px 0 #d6b56f}
 .lit{background:linear-gradient(180deg,#b8ec9f,#8fd07a)!important;border-color:#4f9a3c!important;box-shadow:0 5px 0 #3f7f2f!important}
@@ -47,25 +48,26 @@ const $=id=>document.getElementById(id);
 let tab=0,idx=0,cur=null,tm=null,seq=0;
 function stop(){seq++;clearTimeout(tm);if(cur){cur.pause();if(cur._off)cur._off();cur=null}}
 function play(k,el,done){if(cur){cur.pause();if(cur._off)cur._off()}const a=new Audio(D.A[k]);cur=a;const off=()=>{if(el)el.classList.remove('lit')};a._off=off;if(el)el.classList.add('lit');a.onended=()=>{off();if(done)done()};a.onerror=off;a.play().catch(off)}
-function scroll(){setTimeout(()=>$('list').scrollTo({top:$('list').scrollHeight,behavior:'smooth'}),30)}
-function reset(auto){stop();idx=0;$('list').innerHTML='';$('ins').textContent=D.ins[tab];$('nx').textContent='Start';const e=document.querySelector('.end');if(e)e.remove();if(auto)add()}
+function scroll(){$('list').scrollTo({top:0,behavior:'smooth'})}
+function put(row){const s=document.createElement('div');s.className='slot';s.style.height='0px';s.appendChild(row);$('list').prepend(s);const h=row.offsetHeight+10;s.offsetHeight;s.style.height=h+'px';s.addEventListener('transitionend',e=>{if(e.target===s){s.style.height='auto';s.classList.add('done')}});scroll()}
+function reset(auto){stop();idx=0;$('list').innerHTML='';$('ins').textContent=D.ins[tab];$('nx').textContent='Start';if(auto)add()}
 function add(){stop();const L=D.T[tab];
- if(idx>=L.length){$('nx').textContent='Od początku';$('foot').insertAdjacentHTML('afterbegin','<div class="end">Koniec</div>');idx=-1;return}
+ if(idx>=L.length){$('nx').textContent='Od początku';const e=document.createElement('div');e.className='end';e.textContent='Koniec';put(e);idx=-1;return}
  const it=L[idx];const row=document.createElement('div');row.className='row';
  if(it.k==='r'){
   row.innerHTML='<div class="rule">'+it.rule+'</div><div class="ws">'+it.w.map(w=>'<span class="en">'+w.h+'</span>').join('')+'</div>';
-  $('list').appendChild(row);const els=[...row.querySelectorAll('.en')];
+  put(row);const els=[...row.querySelectorAll('.en')];
   els.forEach((el,i)=>el.onclick=()=>{stop();play(it.w[i].a,el)});
   const s=seq;let i=0;const nxt=()=>{if(s!==seq||i>=els.length)return;const j=i++;play(it.w[j].a,els[j],()=>{tm=setTimeout(nxt,700)})};tm=setTimeout(nxt,600);
  }else{
   if(it.k==='v')row.classList.add('verb');
   row.innerHTML=(it.k==='v'?'<span class="pv">'+it.pl+' =</span>':'')+'<span class="en">'+it.en+'</span>'+(it.k==='v'?'':'<button class="mb">What does it mean?</button>');
-  $('list').appendChild(row);const en=row.querySelector('.en');en.onclick=()=>play(it.a,en);
+  put(row);const en=row.querySelector('.en');en.onclick=()=>play(it.a,en);
   const mb=row.querySelector('.mb');
   if(mb)mb.onclick=()=>{const on=mb.classList.toggle('on');mb.textContent=on?it.pl:'What does it mean?'};
   tm=setTimeout(()=>play(it.a,en),idx===0?600:350);
  }
- $('nx').textContent='Dalej';scroll()}
+ $('nx').textContent='Dalej'}
 $('nx').onclick=()=>{if(idx===-1){reset(true);return}if($('nx').textContent==='Start'){add();return}idx++;add()};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=+b.dataset.t;reset(true)});
 reset(false);
