@@ -14,13 +14,14 @@ h1{font-size:20px;font-weight:400;margin:2px 0 8px;color:var(--muted);flex:none}
 .tab{flex:1;padding:10px 4px;border:1.5px solid var(--dieb);background:var(--card);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
 .tab.on{background:var(--lit);border-color:var(--litb)}
 .ins{font-size:17px;color:var(--muted);margin:2px 2px 8px;flex:none}
-#list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:2px 0 6px}
-#list::before{content:'';margin-top:auto}
+#list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;padding:2px 0 6px}
+.slot{flex:none;overflow:hidden;transition:height .42s cubic-bezier(.25,.8,.25,1)}
+.slot.done{overflow:visible}
 body{background:linear-gradient(180deg,#fdf6e3 0%,#f3ead6 100%)}
 .tab{box-shadow:0 4px 0 var(--dieb);transition:transform .08s,box-shadow .08s}
 .tab.on{transform:translateY(3px);box-shadow:0 1px 0 var(--litb)}
-.row{flex:none;background:var(--card);border-radius:16px;padding:12px 8px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 2px 0 #e6dcc4,0 6px 14px rgba(120,100,60,.10);animation:up .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.row{flex:none;background:var(--card);border-radius:16px;padding:12px 8px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 2px 0 #e6dcc4,0 6px 14px rgba(120,100,60,.10);animation:up .5s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .w{font-size:clamp(24px,8vw,36px);padding:.08em .45em .12em;border-radius:12px;cursor:pointer;white-space:nowrap;background:linear-gradient(180deg,#fffdf6,#fbeccb);border:2px solid #e3c98f;box-shadow:0 5px 0 #d6b56f;transition:transform .08s,box-shadow .08s,background .2s}
 .w:active{transform:translateY(4px);box-shadow:0 1px 0 #d6b56f}
 .w.lit{background:linear-gradient(180deg,#b8ec9f,#8fd07a);border-color:var(--hitb);box-shadow:0 5px 0 #3f7f2f}
@@ -34,7 +35,7 @@ body.t2{--a1:#ffe9e1;--a2:#fbc6b3;--a3:#e79a7f;--a4:#c77558}
 #foot{flex:none;padding:12px 0 22px;border-top:1.5px solid #eadfc6}
 .btn{font:inherit;font-size:22px;font-weight:700;width:224px;height:68px;border-radius:18px;border:2px solid var(--litb);background:linear-gradient(180deg,#fff3a8,#f6e27a);color:var(--ink);cursor:pointer;display:block;margin:0 auto;box-shadow:0 7px 0 #b99a22,0 10px 16px rgba(120,100,20,.18);transition:transform .07s,box-shadow .07s}
 .btn:active{transform:translateY(6px);box-shadow:0 1px 0 #b99a22,0 2px 4px rgba(120,100,20,.18)}
-.end{text-align:center;font-size:22px;color:var(--muted);margin:12px 0}
+.end{text-align:center;font-size:22px;color:var(--muted);margin:0 0 10px}
 .n{position:absolute;right:16px;font-size:14px;color:var(--muted)}
 </style></head><body><div class="wrap">
 <h1>Irregular verbs</h1>
@@ -50,16 +51,16 @@ let tab=1,idx=0,ord=[],cur=null,tm=null,row=null,shown=false;
 function key(t){return t.replace(/ \/ /g,'-')}
 function say(t,el){if(cur){cur.pause();if(cur._off)cur._off()}const k=D.say[t+'@tab'+tab]||key(t);const a=new Audio(D.a[k]);cur=a;const off=()=>{if(el)el.classList.remove('lit')};a._off=off;if(el)el.classList.add('lit');a.onended=a.onerror=off;a.play().catch(off)}
 function sayP(t,el){if(cur){cur.pause();if(cur._off)cur._off()}const a=new Audio(D.a[key(t)]);cur=a;const off=()=>{if(el)el.classList.remove('lit')};a._off=off;if(el)el.classList.add('lit');a.onended=a.onerror=off;a.play().catch(off)}
+function put(row){const s=document.createElement('div');s.className='slot';s.style.height='0px';s.appendChild(row);$('list').prepend(s);const h=row.offsetHeight+10;s.offsetHeight;s.style.height=h+'px';s.addEventListener('transitionend',e=>{if(e.target===s){s.style.height='auto';s.classList.add('done')}});$('list').scrollTo({top:0,behavior:'smooth'})}
 function shuffle(){ord=D.L.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}}
 function reset(auto){document.body.className='t'+tab;clearTimeout(tm);if(cur)cur.pause();idx=0;shown=false;shuffle();$('list').innerHTML='';$('ins').textContent=D.ins[tab-1];$('nx').textContent='Start';const e=document.querySelector('.end');if(e)e.remove();if(auto)add()}
 function add(){clearTimeout(tm);
- if(idx>=ord.length){if(cur)cur.pause();$('nx').textContent='Od początku';$('foot').insertAdjacentHTML('afterbegin','<div class="end">Koniec</div>');idx=-1;return}
+ if(idx>=ord.length){if(cur)cur.pause();$('nx').textContent='Od początku';const e=document.createElement('div');e.className='end';e.textContent='Koniec';put(e);idx=-1;return}
  const it=D.L[ord[idx]];row=document.createElement('div');row.className='row';
  row.innerHTML='<span class="w p">'+it[0]+'</span><span class="ar">&rarr;</span><span class="w q">?</span>';
- $('list').appendChild(row);const p=row.querySelector('.p');p.onclick=()=>sayP(it[0],p);
+ put(row);const p=row.querySelector('.p');p.onclick=()=>sayP(it[0],p);
  shown=false;$('nx').textContent='Pokaż';
- tm=setTimeout(()=>sayP(it[0],p),idx===0?700:350);
- setTimeout(()=>$('list').scrollTo({top:$('list').scrollHeight,behavior:'smooth'}),30)}
+ tm=setTimeout(()=>sayP(it[0],p),idx===0?700:350);}
 function reveal(){clearTimeout(tm);const it=D.L[ord[idx]];const q=row.querySelector('.q');const t=it[tab];
  q.outerHTML='<span class="w ans">'+t+'</span>';const a=row.querySelector('.ans');a.onclick=()=>say(t,a);
  say(t,a);shown=true;$('nx').textContent='Dalej'}
