@@ -22,8 +22,8 @@ body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible
 .wrap{max-width:820px;margin:0 auto;padding:20px max(16px,4vw) 48px}
 h1{font:700 clamp(32px,6vw,46px)/1.05 Kalam,cursive;color:var(--blue);margin:8px 0 4px;letter-spacing:-.01em}
 .sub{color:var(--soft);margin:0 0 18px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1px;position:relative;z-index:1}
-.tab{font:700 16px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--rule);border-bottom:0;background:var(--bg);color:var(--soft);padding:10px 16px;border-radius:10px 10px 0 0;min-height:44px;cursor:pointer}
+.tabs{display:flex;flex-wrap:nowrap;gap:4px;margin-bottom:-1px;position:relative;z-index:1}
+.tab{flex:1 1 0;white-space:nowrap;font:700 clamp(14px,4vw,16px) "Atkinson Hyperlegible",sans-serif;border:1px solid var(--rule);border-bottom:0;background:var(--bg);color:var(--soft);padding:10px 6px;border-radius:10px 10px 0 0;min-height:44px;cursor:pointer}
 .tab[aria-selected=true]{background:var(--paper);color:var(--blue)}
 .tab:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .sheet{background:var(--paper);border:1px solid var(--rule);border-radius:0 12px 12px 12px;padding:22px 20px 26px 56px;position:relative;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 12px;min-height:440px}
@@ -81,17 +81,17 @@ body:not(.voice) #say,body:not(.voice) [data-s]{display:none}
 <body>
 <div class="wrap">
   <h1>Who or which?</h1>
-  <div class="top"><p class="sub">Three short activities · <span id="saved"></span></p><div class="btns"><button class="say" id="voice" aria-pressed="false">🔊 Read aloud: off</button><button class="say" id="stress" aria-pressed="false">Show stress</button></div></div>
+  <div class="top"><div class="btns"><button class="say" id="voice" aria-pressed="false">🔊 Czytanie: wył.</button><button class="say" id="stress" aria-pressed="false">Pokaż akcent</button></div></div>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t1" data-v="pick" aria-selected="true">1. Pick</button>
-    <button class="tab" role="tab" id="t2" data-v="drop" aria-selected="false">2. Can it go?</button>
-    <button class="tab" role="tab" id="t3" data-v="define" aria-selected="false">3. Define it</button>
+    <button class="tab" role="tab" id="t1" data-v="pick" aria-selected="true">Wybierz</button>
+    <button class="tab" role="tab" id="t2" data-v="drop" aria-selected="false">Wyrzuć</button>
+    <button class="tab" role="tab" id="t3" data-v="define" aria-selected="false">Opisz</button>
   </div>
   <p id="err" hidden style="color:var(--red);font-weight:700"></p>
   <div class="sheet" id="sheet"></div>
 </div>
 <script>
-window.addEventListener('error',e=>{const b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Something went wrong: '+e.message}});
+window.addEventListener('error',e=>{const b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Coś poszło nie tak: '+e.message}});
 {
 const PICK=[
 ["This is the man","I told you about. He joined our team on Monday.","who"],
@@ -184,7 +184,7 @@ let BV=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();const r=v=>/natural/i.test(v.name)&&/en-GB/i.test(v.lang)?1:/natural/i.test(v.name)&&/^en/i.test(v.lang)?2:/Google UK English/i.test(v.name)?3:/en-GB/i.test(v.lang)?4:/^en/i.test(v.lang)?5:9;BV=vs.filter(v=>r(v)<9).sort((x,y)=>r(x)-r(y))[0]||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const AU=new Audio();AU.preload='auto';
-const vlabel=()=>{const b=document.getElementById('voice');if(b)b.textContent=S.voice?'🔊 Read aloud: on':'🔊 Read aloud: off'};
+const vlabel=()=>{const b=document.getElementById('voice');if(b)b.textContent=S.voice?'🔊 Czytanie: wł.':'🔊 Czytanie: wył.'};
 const hush=()=>{try{AU.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
 const bsay=t=>{try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;if(BV)u.voice=BV;s.speak(u)}catch(e){}};
 // Recorded clips (audio/<key>.mp3) for every fixed sentence; the browser voice only for her own typed text.
@@ -192,12 +192,12 @@ const say=(t,k)=>{if(!S.voice)return;hush();if(!k){bsay(t);return}AU.src='audio/
 const toks=id=>MARKS[id].split(' ');
 const dotify=t=>esc(t).replace(/\[([^\]]+)\]/g,'<span class="dot">$1</span>');
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const bar=(i,n)=>`<div class="count"><span>${i+1} of ${n}</span><div class="bar"><i style="width:${i/n*100}%"></i></div></div>`;
-const copy=(txt,btn)=>{try{navigator.clipboard.writeText(txt).then(()=>{btn.insertAdjacentHTML('afterend','<span class="copied">Copied. Now paste it in a message to Dan.</span>')},()=>{})}catch(e){}};
+const bar=(i,n)=>`<div class="count"><span>${i+1} z ${n}</span><div class="bar"><i style="width:${i/n*100}%"></i></div></div>`;
+const copy=(txt,btn)=>{try{navigator.clipboard.writeText(txt).then(()=>{btn.insertAdjacentHTML('afterend','<span class="copied">Skopiowane. Wklej to w wiadomości do Dana.</span>')},()=>{})}catch(e){}};
 
 function nav(st,n){
   const done=st.a[st.i]!=null;
-  return `<div class="row"><button class="say" id="say">🔊 Listen</button><div class="btns"><button class="big" id="back" ${st.i===0?'disabled':''}>Back</button><button class="big ${done?'fill':''}" id="next">${st.i===n-1?'Finish':'Next'}</button></div></div>`;
+  return `<div class="row"><button class="say" id="say">🔊 Posłuchaj</button><div class="btns"><button class="big" id="back" ${st.i===0?'disabled':''}>Wstecz</button><button class="big ${done?'fill':''}" id="next">${st.i===n-1?'Koniec':'Dalej'}</button></div></div>`;
 }
 function bindNav(st){
   const key=st===S.pick?'pick':'drop';
@@ -207,8 +207,8 @@ function bindNav(st){
 function endCard(title,st,items,okf,line,label){
   const n=items.length,ok=items.filter((x,i)=>okf(x,st.a[i])).length,miss=items.map((x,i)=>okf(x,st.a[i])?null:line(x)).filter(Boolean);
   sheet.innerHTML=`<div class="end"><h2>${title}</h2><div class="score">${ok} / ${n}</div>
-  ${miss.length?`<p class="how">Look at these again:</p><ol class="miss">${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>`:'<p class="how">No mistakes. Very good!</p>'}
-  <div class="btns"><button class="big fill" id="cp">Copy my score</button><button class="big" id="back">Back</button><button class="big" id="again">Start again</button></div></div>`;
+  ${miss.length?`<p class="how">Spójrz na nie jeszcze raz:</p><ol class="miss">${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>`:'<p class="how">Bez błędów. Brawo!</p>'}
+  <div class="btns"><button class="big fill" id="cp">Kopiuj mój wynik</button><button class="big" id="back">Wstecz</button><button class="big" id="again">Od nowa</button></div></div>`;
   const txt=`${label}: ${ok}/${n}`+(miss.length?`\nMistakes:\n- `+miss.join('\n- '):'');
   document.getElementById('cp').onclick=e=>copy(txt,e.currentTarget);
   document.getElementById('back').onclick=()=>{st.i=n-1;render()};
@@ -217,13 +217,13 @@ function endCard(title,st,items,okf,line,label){
 
 function renderPick(){
   const st=S.pick,n=PICK.length;
-  if(st.i>=n)return endCard('Activity 1 done',st,PICK,(x,v)=>v===x[2],x=>`${x[0]} ${x[2]} ${x[1]}`,'Who or which');
+  if(st.i>=n)return endCard('Ćwiczenie 1 zrobione',st,PICK,(x,v)=>v===x[2],x=>`${x[0]} ${x[2]} ${x[1]}`,'Wybierz');
   const [a,b,c]=PICK[st.i],full=`${a} ${c} ${b}`,ans=st.a[st.i];
   const g=ans?`<span class="gap ${ans===c?'ok':'no'}">${c}</span>`:`<span class="gap">&nbsp;</span>`;
-  sheet.innerHTML=`<p class="how">A <b>person</b> or a <b>thing</b>? Tap <b>who</b> or <b>which</b>.</p>${bar(st.i,n)}
+  sheet.innerHTML=`<p class="how"><b>Osoba</b> czy <b>rzecz</b>? Dotknij <b>who</b> albo <b>which</b>.</p>${bar(st.i,n)}
   <p class="sent">${S.stress?(()=>{const t=toks('P'+(st.i+1)),k=a.split(' ').length;return t.map((w,j)=>j===k?g:dotify(w)).join(' ')})():`${esc(a)} ${g} ${esc(b)}`}</p>
   <div class="btns"><button class="big ${ans==='who'?'fill':''}" data-a="who">who</button><button class="big ${ans==='which'?'fill':''}" data-a="which">which</button></div>
-  <div class="fb">${ans?(ans===c?'<span class="y">Yes!</span> ':'<span class="n">Not this time.</span> ')+(c==='who'?`“${esc(a.split(' ').slice(-1)[0])}” is a person, so: <b>who</b>.`:`“${esc(a.split(' ').slice(-1)[0])}” is a thing, so: <b>which</b>.`):''}</div>
+  <div class="fb">${ans?(ans===c?'<span class="y">Tak!</span> ':'<span class="n">Tym razem nie.</span> ')+(c==='who'?`„${esc(a.split(' ').slice(-1)[0])}” to osoba, więc: <b>who</b>.`:`„${esc(a.split(' ').slice(-1)[0])}” to rzecz, więc: <b>which</b>.`):''}</div>
   ${nav(st,n)}`;
   sheet.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=()=>{touched=true;const L=S.pick;L.a[L.i]=btn.dataset.a;render();say(full,'p'+(L.i+1))});
   document.getElementById('say').onclick=()=>say(ans?full:`${a}, ... ${b}`,(ans?'p':'g')+(st.i+1));
@@ -233,16 +233,16 @@ function renderPick(){
 function renderDrop(){
   const st=S.drop,n=DROP.length;
   const right=(x,v)=>v!=null&&((v==='tap')===!!x[3]);
-  if(st.i>=n)return endCard('Activity 2 done',st,DROP,right,x=>x[3]?`${x[0]} ${x[1]} ${x[2]}  →  ${x[0]} ${x[2]}`:`${x[0]} ${x[1]} ${x[2]}  (${x[1]} stays)`,'Can it go?');
+  if(st.i>=n)return endCard('Ćwiczenie 2 zrobione',st,DROP,right,x=>x[3]?`${x[0]} ${x[1]} ${x[2]}  →  ${x[0]} ${x[2]}`:`${x[0]} ${x[1]} ${x[2]}  (${x[1]} zostaje)`,'Wyrzuć');
   const [a,w,b,can]=DROP[st.i],ans=st.a[st.i];
   const full=`${a} ${w} ${b}`,short=`${a} ${b}`,next1=b.split(' ')[0];
   let cls='rel';
   if(ans==='tap')cls+=can?' red gone':' wrong';
   if(ans==='keep')cls+=can?' red':' kept';
-  sheet.innerHTML=`<p class="how">Can <b>who</b> or <b>which</b> go?<br>Yes: <b>tap the word</b>. No: tap <b>It stays</b>.</p>${bar(st.i,n)}
-  <p class="sent">${(()=>{const btn=`<button class="${cls}" id="w" aria-label="tap to delete ${w}">${w}</button>`;if(!S.stress)return `${esc(a)} ${btn} ${esc(b)}`;const t=toks('D'+(st.i+1)),k=a.split(' ').length;return t.map((x,j)=>j===k?btn:dotify(x)).join(' ')})()}</p>
-  <div class="btns"><button class="big ${ans==='keep'?'fill':''}" id="keep">It stays</button></div>
-  <div class="fb">${ans?(right(DROP[st.i],ans)?'<span class="y">Yes!</span> ':'<span class="n">Not this time.</span> ')+(can?`We have a new subject (<b>${esc(next1)}</b>), so <b>${w}</b> can go.`:`There is no new subject after <b>${w}</b>, so <b>${w}</b> stays.`):''}</div>
+  sheet.innerHTML=`<p class="how">Czy <b>who</b> lub <b>which</b> może wypaść?<br>Tak: <b>dotknij słowa</b>. Nie: dotknij <b>Zostaje</b>.</p>${bar(st.i,n)}
+  <p class="sent">${(()=>{const btn=`<button class="${cls}" id="w" aria-label="dotknij, żeby usunąć ${w}">${w}</button>`;if(!S.stress)return `${esc(a)} ${btn} ${esc(b)}`;const t=toks('D'+(st.i+1)),k=a.split(' ').length;return t.map((x,j)=>j===k?btn:dotify(x)).join(' ')})()}</p>
+  <div class="btns"><button class="big ${ans==='keep'?'fill':''}" id="keep">Zostaje</button></div>
+  <div class="fb">${ans?(right(DROP[st.i],ans)?'<span class="y">Tak!</span> ':'<span class="n">Tym razem nie.</span> ')+(can?`Mamy nowy podmiot (<b>${esc(next1)}</b>), więc <b>${w}</b> może wypaść.`:`Po <b>${w}</b> nie ma nowego podmiotu, więc <b>${w}</b> zostaje.`):''}</div>
   ${nav(st,n)}`;
   const pick=v=>{touched=true;const L=S.drop;L.a[L.i]=v;render();say(can?short:full,(can?'s':'d')+(L.i+1))};
   document.getElementById('w').onclick=()=>pick('tap');
@@ -253,18 +253,18 @@ function renderDrop(){
 
 function renderDefine(){
   const n=S.defs.filter(d=>d.t.trim()).length;
-  sheet.innerHTML=`<p class="how">Write what it is. Start with <b>someone who…</b> or <b>a thing which…</b><br>Then tap <b>Show an example</b>.</p>
-  <div class="count"><span id="wc">${n} of ${DEF.length} written</span><div class="bar"><i id="wb" style="width:${n/DEF.length*100}%"></i></div></div>
-  <div class="defs">${DEF.map(([w,k,d],i)=>`<div class="card"><h3>${esc(w[0].toUpperCase()+w.slice(1))}<small>${k==='person'?'a job':art(k)}</small></h3>
+  sheet.innerHTML=`<p class="how">Napisz, co to jest. Zacznij od <b>someone who…</b> albo <b>a thing which…</b><br>Potem dotknij <b>Pokaż przykład</b>.</p>
+  <div class="count"><span id="wc">${n} z ${DEF.length} napisanych</span><div class="bar"><i id="wb" style="width:${n/DEF.length*100}%"></i></div></div>
+  <div class="defs">${DEF.map(([w,k,d],i)=>`<div class="card"><h3>${esc(w[0].toUpperCase()+w.slice(1))}<small>${k==='person'?'zawód':art(k)}</small></h3>
   <textarea id="d${i}" data-i="${i}" placeholder="${esc(w[0].toUpperCase()+w.slice(1))} is ${k==='person'?'someone who':art(k)+(k==='line of people'?' who':' which')}…">${esc(S.defs[i].t)}</textarea>
-  ${S.defs[i].shown?`<p class="dan"><b>Example:</b> ${S.stress?toks('F'+(i+1)).map(dotify).join(' '):esc(d)}</p>`:''}
-  <div class="row"><button class="say" data-s="${i}">🔊 Listen</button><button class="say" data-r="${i}">${S.defs[i].shown?'Hide':'Show an example'}</button></div></div>`).join('')}</div>
-  <div class="btns" style="margin-top:20px"><button class="big fill" id="cp">Copy my definitions</button></div>
-  <p class="note">Your writing is saved on this phone or computer. To show Dan, tap Copy and paste it in a message.</p>`;
-  sheet.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{touched=true;S.defs[t.dataset.i].t=t.value;const m=S.defs.filter(d=>d.t.trim()).length;document.getElementById('wc').textContent=`${m} of ${DEF.length} written`;document.getElementById('wb').style.width=m/DEF.length*100+'%'});
+  ${S.defs[i].shown?`<p class="dan"><b>Przykład:</b> ${S.stress?toks('F'+(i+1)).map(dotify).join(' '):esc(d)}</p>`:''}
+  <div class="row"><button class="say" data-s="${i}">🔊 Posłuchaj</button><button class="say" data-r="${i}">${S.defs[i].shown?'Ukryj':'Pokaż przykład'}</button></div></div>`).join('')}</div>
+  <div class="btns" style="margin-top:20px"><button class="big fill" id="cp">Kopiuj moje opisy</button></div>
+  <p class="note">To, co piszesz, zapisuje się na tym telefonie lub komputerze. Żeby pokazać Danowi, dotknij Kopiuj i wklej w wiadomości.</p>`;
+  sheet.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{touched=true;S.defs[t.dataset.i].t=t.value;const m=S.defs.filter(d=>d.t.trim()).length;document.getElementById('wc').textContent=`${m} z ${DEF.length} napisanych`;document.getElementById('wb').style.width=m/DEF.length*100+'%'});
   sheet.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const d=S.defs[b.dataset.r];d.shown=!d.shown;const y=window.scrollY;render();window.scrollTo(0,y)});
   sheet.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s,t=S.defs[i].t.trim();S.defs[i].shown||!t?say(DEF[i][2],'f'+(i+1)):say(t)});
-  document.getElementById('cp').onclick=e=>{const txt='Define it:\n'+DEF.map(([w],i)=>S.defs[i].t.trim()?`- ${w}: ${S.defs[i].t.trim()}`:'').filter(Boolean).join('\n');copy(txt,e.currentTarget)};
+  document.getElementById('cp').onclick=e=>{const txt='Opisz:\n'+DEF.map(([w],i)=>S.defs[i].t.trim()?`- ${w}: ${S.defs[i].t.trim()}`:'').filter(Boolean).join('\n');copy(txt,e.currentTarget)};
 }
 
 function render(){({pick:renderPick,drop:renderDrop,define:renderDefine})[view]()}
@@ -280,7 +280,7 @@ try{const got=JSON.parse(localStorage.getItem(KEY)||'null');const ok=o=>o&&Array
  if(got&&ok(got.pick)){S.pick=got.pick;if(ok(got.drop))S.drop=got.drop;(got.defs||[]).forEach((t,i)=>{if(S.defs[i])S.defs[i].t=typeof t==='string'?t:''});mark('Welcome back. Your work is saved on this device.')}}catch(e){}
 document.getElementById('voice').onclick=e=>{S.voice=!S.voice;document.body.classList.toggle('voice',S.voice);e.currentTarget.setAttribute('aria-pressed',S.voice);vlabel();if(!S.voice)hush()};
 vlabel();
-document.getElementById('stress').onclick=e=>{S.stress=!S.stress;e.currentTarget.textContent=S.stress?'Hide stress':'Show stress';e.currentTarget.setAttribute('aria-pressed',S.stress);const y=window.scrollY;render();window.scrollTo(0,y)};
+document.getElementById('stress').onclick=e=>{S.stress=!S.stress;e.currentTarget.textContent=S.stress?'Ukryj akcent':'Pokaż akcent';e.currentTarget.setAttribute('aria-pressed',S.stress);const y=window.scrollY;render();window.scrollTo(0,y)};
 render();
 }
 </script>
