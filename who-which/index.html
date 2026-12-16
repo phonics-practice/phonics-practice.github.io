@@ -76,6 +76,10 @@ body:not(.voice) #say,body:not(.voice) [data-s]{display:none}
 .note{color:var(--soft);font-size:15px;margin-top:20px}
 @media(max-width:600px){.sheet{padding:18px 14px 22px 40px}.sheet::before{left:26px}.big{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Dan 16 Dec: instructions, comments and buttons the same size as the tabs */
+.how,.fb,.count,.note,.copied,.big,.say,.card .row .say,.tab{font-size:clamp(14px,4vw,16px)!important}
+.big{min-height:48px}
 </style>
 </head>
 <body>
@@ -257,7 +261,7 @@ function renderDefine(){
   <div class="count"><span id="wc">${n} z ${DEF.length} napisanych</span><div class="bar"><i id="wb" style="width:${n/DEF.length*100}%"></i></div></div>
   <div class="defs">${DEF.map(([w,k,d],i)=>`<div class="card"><h3>${esc(w[0].toUpperCase()+w.slice(1))}<small>${k==='person'?'zawód':art(k)}</small></h3>
   <textarea id="d${i}" data-i="${i}" placeholder="${esc(w[0].toUpperCase()+w.slice(1))} is ${k==='person'?'someone who':art(k)+(k==='line of people'?' who':' which')}…">${esc(S.defs[i].t)}</textarea>
-  ${S.defs[i].shown?`<p class="dan"><b>Przykład:</b> ${S.stress?toks('F'+(i+1)).map(dotify).join(' '):esc(d)}</p>`:''}
+  ${S.defs[i].shown?`<p class="dan">${S.stress?toks('F'+(i+1)).map(dotify).join(' '):esc(d)}</p>`:''}
   <div class="row"><button class="say" data-s="${i}">🔊 Posłuchaj</button><button class="say" data-r="${i}">${S.defs[i].shown?'Ukryj':'Pokaż przykład'}</button></div></div>`).join('')}</div>
   <div class="btns" style="margin-top:20px"><button class="big fill" id="cp">Kopiuj moje opisy</button></div>
   <p class="note">To, co piszesz, zapisuje się na tym telefonie lub komputerze. Żeby pokazać Danowi, dotknij Kopiuj i wklej w wiadomości.</p>`;
