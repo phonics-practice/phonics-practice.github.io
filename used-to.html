@@ -74,4 +74,4 @@ function add(){stop();
 function reset(auto){stop();idx=0;started=auto;shown=true;$('list').innerHTML='';$('cnt').textContent='';$('ins').textContent=D.ins;$('nx').textContent='Start';if(auto)add()}
 $('nx').onclick=()=>{if(idx===-1){reset(true);return}if(!started){started=true;add();return}if(!shown){$('nx').reveal();return}idx++;add()};
 reset(false);
-</script></body></html>
+</script><script src="/stats.js" defer></script></body></html>

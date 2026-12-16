@@ -61,4 +61,4 @@ tb.forEach((b,n)=>b.onclick=()=>{if(n==t)return;t=n;i=0;shown=false;au.pause();h
 bk.onclick=()=>history.back();
 addEventListener('popstate',e=>{const s=e.state||{t:0,i:0};t=s.t;i=s.i;shown=false;au.pause();draw();first()});
 history.replaceState({t:0,i:0},'');draw();
-</script></body></html>
+</script><script src="/stats.js" defer></script></body></html>

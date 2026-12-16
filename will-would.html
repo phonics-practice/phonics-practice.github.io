@@ -76,4 +76,4 @@ function reset(auto){stop();idx=0;started=auto;$('list').innerHTML='';$('cnt').t
 $('nx').onclick=()=>{if(idx===-1){reset(true);return}if(!started){started=true;add();return}idx++;add()};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=+b.dataset.t;reset(true)});
 reset(false);
-</script></body></html>
+</script><script src="/stats.js" defer></script></body></html>

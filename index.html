@@ -12,6 +12,7 @@ ul{list-style:none;margin:0;padding:0}
 li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee6f7;padding:5px 0}
 .t{flex:1;text-align:left;font:inherit;font-size:16px;background:none;border:none;padding:4px 0;color:#2a1f3d;cursor:pointer}
 .t.ok{color:#08936b}
+a.t{text-decoration:none}
 .d{font-size:13px;color:#8a7d9c;white-space:nowrap}
 .o{flex:none;font-size:16px;color:#6a2fd6;text-decoration:none;padding:2px 4px}
 #msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1f3d;color:#fff;font-size:15px;padding:6px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -19,11 +20,11 @@ li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee6f7;paddi
 </style></head><body><div class="wrap">
 <h1>ćwiczenia</h1>
 <ul>
-<li><button class="t" data-u="https://phonics-practice.github.io/past-forms/">past forms</button><span class="d"></span><a class="o" href="past-forms/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/who-which/">who or which?</button><span class="d">16 gru</span><a class="o" href="who-which/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/what">what-sentences</button><span class="d">16 gru</span><a class="o" href="what" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/switchboard/">verb switchboard</button><span class="d">16 gru</span><a class="o" href="switchboard/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/supposed-be-to/">supposed to · be to</button><span class="d">16 gru</span><a class="o" href="supposed-be-to/" aria-label="otwórz">↗</a></li>
+<li><button class="t" data-u="https://phonics-practice.github.io/past-forms/">past forms</button><span class="d">16 gru</span><a class="o" href="past-forms/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/meeting-chunks">meeting chunks</button><span class="d">16 gru</span><a class="o" href="meeting-chunks" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/transformations/">key word transformations</button><span class="d">16 gru</span><a class="o" href="transformations/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/get/">get</button><span class="d">16 gru</span><a class="o" href="get/" aria-label="otwórz">↗</a></li>
@@ -42,7 +43,13 @@ li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee6f7;paddi
 </ul>
 </div><div id="msg">skopiowano</div>
 <script>
+const K={"c597": ["who-which/"], "5a5n": ["able", "keepin", "adverbs", "get/"], "sdy9": ["get/", "what"], "hsaf": ["irregular"], "p5dp": ["irregular", "past-forms/"], "6bbt": ["courts", "supposed-be-to/", "transformations/"], "xzwr": ["history", "prosperity"], "7m7d": ["present-simple", "present-work"], "2s9w": ["used-to", "switchboard/"], "9jqh": ["will-would"], "dpnw": ["meeting-chunks"], "daqg": ["as-if"], "m2an": [], "wc93": [], "h5aj": [], "nqzu": [], "kvk6": [], "whzd": []},k=(new URLSearchParams(location.search).get('k')||'').toLowerCase();
+if(k&&K[k]){const mine=K[k];document.querySelector('h1').textContent='twoje ćwiczenia';
+ document.querySelectorAll('li').forEach(li=>{const a=li.querySelector('.o'),u=a.getAttribute('href');if(!mine.includes(u)){li.remove();return}
+  const b=li.querySelector('.t'),n=document.createElement('a');n.className='t';n.href=u+'?k='+k;n.textContent=b.textContent;b.replaceWith(n);a.href=u+'?k='+k});
+ if(!document.querySelector('li'))document.querySelector('ul').outerHTML='<p class="d">wkrótce</p>'}
+else{try{localStorage.removeItem('pp_k')}catch(e){}}
 function old(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}
 function copy(t){return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>old(t))}
-let tm;document.querySelectorAll('.t').forEach(b=>b.onclick=()=>copy(b.dataset.u).then(()=>{const m=document.getElementById('msg');m.textContent='skopiowano: '+b.dataset.u.replace('https://','');m.classList.add('on');b.classList.add('ok');clearTimeout(tm);tm=setTimeout(()=>{m.classList.remove('on');b.classList.remove('ok')},1600)}));
-</script></body></html>
+let tm;document.querySelectorAll('button.t').forEach(b=>b.onclick=()=>copy(b.dataset.u).then(()=>{const m=document.getElementById('msg');m.textContent='skopiowano: '+b.dataset.u.replace('https://','');m.classList.add('on');b.classList.add('ok');clearTimeout(tm);tm=setTimeout(()=>{m.classList.remove('on');b.classList.remove('ok')},1600)}));
+</script><script src="/stats.js" defer></script></body></html>

@@ -45,4 +45,4 @@ go.onclick=()=>{if(!started){started=true;draw();play('a')}else if(!shown){shown
 bk.onclick=()=>history.back();
 addEventListener('popstate',e=>{i=e.state&&e.state.i!=null?e.state.i:0;shown=false;au.pause();draw();play('a')});
 history.replaceState({i:0},'');draw();
-</script></body></html>
+</script><script src="/stats.js" defer></script></body></html>

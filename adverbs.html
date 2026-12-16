@@ -63,4 +63,4 @@ function reveal(){stop();const it=D.T[tab][idx];
 $('nx').onclick=()=>{const b=$('nx').textContent;if(idx===-1){reset(true);return}if(b==='Start'){add();return}if(b==='Show'){reveal();return}idx++;add()};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=+b.dataset.t;reset(true)});
 reset(false);
-</script></body></html>
+</script><script src="/stats.js" defer></script></body></html>
