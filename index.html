@@ -1,36 +1,50 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ćwiczenia</title>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&display=swap" rel="stylesheet">
+<title>ćwiczenia</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#2a1f3d;font-family:'Alegreya',Georgia,serif;-webkit-tap-highlight-color:transparent;
- background:linear-gradient(160deg,#ff8a5b 0%,#ff3d7f 48%,#7b2ff7 100%) fixed}
-.wrap{max-width:600px;margin:0 auto;padding:18px 14px 30px}
-h1{color:#fff;font-size:30px;font-weight:800;margin:4px 2px 16px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
-.it{display:flex;align-items:baseline;gap:10px;background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 10px;
- text-decoration:none;color:inherit;box-shadow:0 5px 0 rgba(90,20,90,.25);transition:transform .07s,box-shadow .07s}
-.it:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(90,20,90,.25)}
-.t{flex:1;font-size:20px;font-weight:700;color:#6a2fd6}
-.d{font-size:15px;color:#8a7d9c;white-space:nowrap}
+body{margin:0;background:#fff;color:#2a1f3d;font-family:'Alegreya',Georgia,serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 30px}
+h1{font-size:20px;font-weight:700;margin:0 0 8px;color:#6a2fd6}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee6f7;padding:5px 0}
+input{flex:none;width:18px;height:18px;margin:0;accent-color:#6a2fd6}
+.t{flex:1;text-align:left;font:inherit;font-size:16px;background:none;border:none;padding:4px 0;color:#2a1f3d;cursor:pointer}
+li.on .t{color:#a99bbd;text-decoration:line-through}
+.t.ok{color:#08936b}
+.d{font-size:13px;color:#8a7d9c;white-space:nowrap}
+.o{flex:none;font-size:16px;color:#6a2fd6;text-decoration:none;padding:2px 4px}
+#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1f3d;color:#fff;font-size:15px;padding:6px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+#msg.on{opacity:1}
 </style></head><body><div class="wrap">
-<h1>Ćwiczenia</h1>
-<a class="it" href="who-which/"><span class="t">Who or which?</span><span class="d">16 gru</span></a>
-<a class="it" href="what"><span class="t">What-sentences</span><span class="d">16 gru</span></a>
-<a class="it" href="meeting-chunks"><span class="t">Meeting chunks</span><span class="d">16 gru</span></a>
-<a class="it" href="get/"><span class="t">Get</span><span class="d">16 gru</span></a>
-<a class="it" href="switchboard"><span class="t">Verb switchboard</span><span class="d">15 gru</span></a>
-<a class="it" href="as-if"><span class="t">As if – jakby</span><span class="d">11 gru</span></a>
-<a class="it" href="will-would"><span class="t">will / would</span><span class="d">6 gru</span></a>
-<a class="it" href="used-to"><span class="t">used to</span><span class="d">6 gru</span></a>
-<a class="it" href="courts"><span class="t">Crime and courts</span><span class="d">6 gru</span></a>
-<a class="it" href="prosperity"><span class="t">Words, phrases, sentences</span><span class="d">2 gru</span></a>
-<a class="it" href="present-work"><span class="t">Present simple at work</span><span class="d">1 gru</span></a>
-<a class="it" href="present-simple"><span class="t">Present simple</span><span class="d">1 gru</span></a>
-<a class="it" href="history"><span class="t">History will be written in...</span><span class="d">1 gru</span></a>
-<a class="it" href="adverbs"><span class="t">Adverbs</span><span class="d">1 gru</span></a>
-<a class="it" href="keepin"><span class="t">KeepIn: -able</span><span class="d">30 lis</span></a>
-<a class="it" href="irregular"><span class="t">Irregular verbs</span><span class="d">30 lis</span></a>
-<a class="it" href="able"><span class="t">-able / -ible</span><span class="d">30 lis</span></a>
-</div></body></html>
+<h1>ćwiczenia</h1>
+<ul>
+<li><input type="checkbox" data-k="who-which/" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/who-which/">who or which?</button><span class="d">16 gru</span><a class="o" href="who-which/" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="what" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/what">what-sentences</button><span class="d">16 gru</span><a class="o" href="what" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="meeting-chunks" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/meeting-chunks">meeting chunks</button><span class="d">16 gru</span><a class="o" href="meeting-chunks" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="get/" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/get/">get</button><span class="d">16 gru</span><a class="o" href="get/" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="switchboard" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/switchboard">verb switchboard</button><span class="d">15 gru</span><a class="o" href="switchboard" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="as-if" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/as-if">as if – jakby</button><span class="d">11 gru</span><a class="o" href="as-if" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="will-would" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/will-would">will / would</button><span class="d">6 gru</span><a class="o" href="will-would" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="used-to" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/used-to">used to</button><span class="d">6 gru</span><a class="o" href="used-to" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="courts" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/courts">crime and courts</button><span class="d">6 gru</span><a class="o" href="courts" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="prosperity" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/prosperity">words, phrases, sentences</button><span class="d">2 gru</span><a class="o" href="prosperity" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="present-work" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/present-work">present simple at work</button><span class="d">1 gru</span><a class="o" href="present-work" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="present-simple" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/present-simple">present simple</button><span class="d">1 gru</span><a class="o" href="present-simple" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="history" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/history">history will be written in...</button><span class="d">1 gru</span><a class="o" href="history" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="adverbs" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/adverbs">adverbs</button><span class="d">1 gru</span><a class="o" href="adverbs" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="keepin" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/keepin">keepin: -able</button><span class="d">30 lis</span><a class="o" href="keepin" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="irregular" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/irregular">irregular verbs</button><span class="d">30 lis</span><a class="o" href="irregular" aria-label="otwórz">↗</a></li>
+<li><input type="checkbox" data-k="able" aria-label="odhacz"><button class="t" data-u="https://phonics-practice.github.io/able">-able / -ible</button><span class="d">30 lis</span><a class="o" href="able" aria-label="otwórz">↗</a></li>
+</ul>
+</div><div id="msg">skopiowano</div>
+<script>
+const K='cwiczenia-v1',S=JSON.parse(localStorage.getItem(K)||'{}');
+document.querySelectorAll('li').forEach(li=>{const c=li.querySelector('input');c.checked=!!S[c.dataset.k];li.classList.toggle('on',c.checked);
+ c.onchange=()=>{S[c.dataset.k]=c.checked;localStorage.setItem(K,JSON.stringify(S));li.classList.toggle('on',c.checked)}});
+function old(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+function copy(t){return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>old(t))}
+let tm;document.querySelectorAll('.t').forEach(b=>b.onclick=()=>copy(b.dataset.u).then(()=>{const m=document.getElementById('msg');m.textContent='skopiowano: '+b.dataset.u.replace('https://','');m.classList.add('on');b.classList.add('ok');clearTimeout(tm);tm=setTimeout(()=>{m.classList.remove('on');b.classList.remove('ok')},1600)}));
+</script></body></html>
