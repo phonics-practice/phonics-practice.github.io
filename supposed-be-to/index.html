@@ -20,7 +20,12 @@ h1{margin:0;font-size:clamp(17px,4.6vw,21px);letter-spacing:.14em;font-weight:70
 .disp.lit{box-shadow:inset 0 2px 8px rgba(0,0,0,.9),0 0 0 2px rgba(255,190,80,.35)}
 .lamp{position:absolute;top:10px;right:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6a5530,#3b2f18)}
 .disp.lit .lamp{background:radial-gradient(circle at 35% 35%,#fff1b8,var(--amb));box-shadow:0 0 8px 2px rgba(255,190,80,.7)}
-.tag{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:#6d6452}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tab{flex:1 1 0;position:relative;border:none;border-radius:10px;padding:9px 8px 9px 22px;font:inherit;font-size:clamp(14px,3.9vw,16px);color:var(--eng);cursor:pointer;
+ background:linear-gradient(180deg,#45494f,#33363b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #17191c}
+.tab:before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#4d3f24}
+.tab.on:before{background:var(--amb);box-shadow:0 0 6px 2px rgba(255,190,80,.7)}
+.tab.on{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 #17191c}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
 .btn{border:none;border-radius:12px;padding:10px 22px;font:inherit;font-size:22px;color:var(--eng);cursor:pointer;
  background:linear-gradient(180deg,#45494f,#33363b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #17191c}
@@ -32,22 +37,25 @@ h1{margin:0;font-size:clamp(17px,4.6vw,21px);letter-spacing:.14em;font-weight:70
 <div class="top"><button class="back" id="bk" aria-label="Wstecz">&#8592;</button><h1>SUPPOSED TO · BE TO</h1></div>
 <div class="panel"><i class="scr" style="left:8px;top:8px"></i><i class="scr" style="right:8px;top:8px"></i><i class="scr" style="left:8px;bottom:8px"></i><i class="scr" style="right:8px;bottom:8px"></i>
 <p class="ins">Dotknij zdania, żeby zobaczyć tłumaczenie.</p>
-<div class="disp" id="d"><i class="lamp"></i><div class="sen" id="s"></div><div class="tag" id="g"></div></div>
+<div class="tabs"><button class="tab">supposed to</button><button class="tab">be to</button></div>
+<div class="disp" id="d"><i class="lamp"></i><div class="sen" id="s"></div></div>
 <div class="row"><button class="btn" id="pv" aria-label="Poprzednie">&#8249;</button><span class="cnt" id="c"></span><button class="btn" id="nx" aria-label="Następne">&#8250;</button></div>
 </div></div>
 <script>
-const D=[["You weren't supposed to tell anyone.", "Miałeś nikomu nie mówić."], ["What time are we supposed to be at the airport?", "O której mamy być na lotnisku?"], ["It's supposed to rain all day tomorrow.", "Jutro ma padać przez cały dzień."], ["This hotel is supposed to be the best in town.", "Podobno to najlepszy hotel w mieście."], ["This film is supposed to be really good.", "Ten film ma być naprawdę dobry."], ["Weren't you supposed to pick the children up from school today?", "Nie miałeś dzisiaj odebrać dzieci ze szkoły?"], ["We were supposed to meet at ten, but nobody turned up.", "Mieliśmy się spotkać o dziesiątej, ale nikt nie przyszedł."], ["They're supposed to ring us next week.", "Mają do nas zadzwonić w przyszłym tygodniu."], ["You were supposed to remind me about that meeting!", "Miałaś mi przypomnieć o tym spotkaniu!"], ["The new office is supposed to be ready in March.", "Nowe biuro ma być gotowe w marcu."], ["You're not supposed to park here – it's for residents only.", "Tu nie wolno parkować – to miejsca tylko dla mieszkańców."], ["We're supposed to be getting a pay rise, apparently.", "Podobno mają nam dać podwyżkę."], ["How am I supposed to take that?", "Jak mam to odebrać?"], ["The parcel was supposed to arrive yesterday, but it's still not here.", "Paczka miała przyjść wczoraj, a dalej jej nie ma."], ["We're supposed to bring ID to the exam.", "Na egzamin mamy wziąć dowód osobisty."], ["The President is to visit Japan next month.", "Prezydent ma w przyszłym miesiącu odwiedzić Japonię."], ["Kubica is to drive for Williams next season.", "Kubica ma w przyszłym sezonie jeździć w Williamsie."], ["The factory is to close in March, with the loss of 300 jobs.", "Fabryka ma zostać zamknięta w marcu – pracę straci 300 osób."], ["You are to report to reception on arrival.", "Po przyjeździe masz się zgłosić do recepcji."], ["Passengers are not to leave their luggage unattended.", "Prosimy nie pozostawiać bagażu bez opieki."], ["These tablets are to be taken twice a day after meals.", "Tabletki należy przyjmować dwa razy dziennie po posiłkach."], ["If we are to finish on time, we need more people.", "Jeśli mamy skończyć na czas, potrzebujemy więcej ludzi."], ["If the company is to survive, it must cut costs.", "Jeśli firma ma przetrwać, musi ciąć koszty."], ["She was to become one of the most famous writers of her generation.", "Miała zostać jedną z najsłynniejszych pisarek swojego pokolenia."], ["They said goodbye at the station. They were never to meet again.", "Pożegnali się na dworcu. Mieli się już nigdy więcej nie zobaczyć."]];let i=0,pl=false,started=false;const a=new Audio();
-const d=document.getElementById('d'),s=document.getElementById('s'),c=document.getElementById('c'),g=document.getElementById('g');
+const S=[{"tab": "supposed to", "items": [["You weren't supposed to tell anyone.", "Miałeś nikomu nie mówić."], ["What time are we supposed to be at the airport?", "O której mamy być na lotnisku?"], ["It's supposed to rain all day tomorrow.", "Jutro ma padać przez cały dzień."], ["This hotel is supposed to be the best in town.", "Podobno to najlepszy hotel w mieście."], ["This film is supposed to be really good.", "Ten film ma być naprawdę dobry."], ["Weren't you supposed to pick the children up from school today?", "Nie miałeś dzisiaj odebrać dzieci ze szkoły?"], ["We were supposed to meet at ten, but nobody turned up.", "Mieliśmy się spotkać o dziesiątej, ale nikt nie przyszedł."], ["They're supposed to ring us next week.", "Mają do nas zadzwonić w przyszłym tygodniu."], ["You were supposed to remind me about that meeting!", "Miałaś mi przypomnieć o tym spotkaniu!"], ["The new office is supposed to be ready in March.", "Nowe biuro ma być gotowe w marcu."], ["You're not supposed to park here – it's for residents only.", "Tu nie wolno parkować – to miejsca tylko dla mieszkańców."], ["We're supposed to be getting a pay rise, apparently.", "Podobno mają nam dać podwyżkę."], ["How am I supposed to take that?", "Jak mam to odebrać?"], ["The parcel was supposed to arrive yesterday, but it's still not here.", "Paczka miała przyjść wczoraj, a dalej jej nie ma."], ["We're supposed to bring ID to the exam.", "Na egzamin mamy wziąć dowód osobisty."]]}, {"tab": "be to", "items": [["The President is to visit Japan next month.", "Prezydent ma w przyszłym miesiącu odwiedzić Japonię."], ["Kubica is to drive for Williams next season.", "Kubica ma w przyszłym sezonie jeździć w Williamsie."], ["The factory is to close in March, with the loss of 300 jobs.", "Fabryka ma zostać zamknięta w marcu – pracę straci 300 osób."], ["You are to report to reception on arrival.", "Po przyjeździe masz się zgłosić do recepcji."], ["Passengers are not to leave their luggage unattended.", "Prosimy nie pozostawiać bagażu bez opieki."], ["These tablets are to be taken twice a day after meals.", "Tabletki należy przyjmować dwa razy dziennie po posiłkach."], ["If we are to finish on time, we need more people.", "Jeśli mamy skończyć na czas, potrzebujemy więcej ludzi."], ["If the company is to survive, it must cut costs.", "Jeśli firma ma przetrwać, musi ciąć koszty."], ["She was to become one of the most famous writers of her generation.", "Miała zostać jedną z najsłynniejszych pisarek swojego pokolenia."], ["They said goodbye at the station. They were never to meet again.", "Pożegnali się na dworcu. Mieli się już nigdy więcej nie zobaczyć."]]}];let t=0,i=0,pl=false,started=false;const a=new Audio();const off=[];let n=0;S.forEach(x=>{off.push(n);n+=x.items.length});
+const d=document.getElementById('d'),s=document.getElementById('s'),c=document.getElementById('c'),tb=[...document.querySelectorAll('.tab')];
 a.onplay=()=>d.classList.add('lit');a.onended=a.onpause=()=>d.classList.remove('lit');
-function play(){a.src='audio/s'+i+'.mp3';a.play().catch(()=>{})}
-function draw(){s.textContent=pl?D[i][1]:D[i][0];d.classList.toggle('pl',pl);g.textContent=pl?'PL':'EN';
- c.textContent=(i+1)+' / '+D.length;pv.disabled=i==0;nx.disabled=i==D.length-1}
-function show(n,push){i=n;pl=false;draw();if(push)history.pushState({i},'');play()}
-d.onclick=()=>{if(!started){started=true;show(0,false);return}pl=!pl;draw();if(pl)a.pause();else play()};
-nx.onclick=()=>{if(i<D.length-1)show(i+1,true)};
+const D=()=>S[t].items;
+function play(){a.src='audio/s'+(off[t]+i)+'.mp3';a.play().catch(()=>{})}
+function draw(){s.textContent=pl?D()[i][1]:D()[i][0];d.classList.toggle('pl',pl);tb.forEach((b,k)=>b.classList.toggle('on',k==t));
+ c.textContent=(i+1)+' / '+D().length;pv.disabled=i==0;nx.disabled=i==D().length-1}
+function show(nt,ni,push){t=nt;i=ni;pl=false;draw();if(push)history.pushState({t,i},'');if(started)play()}
+d.onclick=()=>{if(!started){started=true;show(t,i,false);return}pl=!pl;draw();if(pl)a.pause();else play()};
+nx.onclick=()=>{if(i<D().length-1)show(t,i+1,true)};
 pv.onclick=()=>{if(i>0)history.back()};
+tb.forEach((b,k)=>b.onclick=()=>{if(k!=t||i!=0){a.pause();show(k,0,true)}});
 bk.onclick=()=>history.back();
-addEventListener('popstate',e=>{const n=e.state&&e.state.i!=null?e.state.i:0;if(started)show(n,false)});
-history.replaceState({i:0},'');
-s.innerHTML='<button class="btn start">&#9654; Start</button>';g.textContent='';c.textContent='1 / '+D.length;pv.disabled=true;
+addEventListener('popstate',e=>{const st=e.state||{t:0,i:0};a.pause();show(st.t||0,st.i||0,false)});
+history.replaceState({t:0,i:0},'');
+s.innerHTML='<button class="btn start">&#9654; Start</button>';c.textContent='1 / '+D().length;pv.disabled=true;tb.forEach((b,k)=>b.classList.toggle('on',k==t));
 </script></body></html>
