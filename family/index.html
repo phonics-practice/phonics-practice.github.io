@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1f3d;--en:#6a2fd6;--pl:#08936b}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font-family:'Alegreya',Georgia,serif;-webkit-tap-highlight-color:transparent;
+ background:linear-gradient(160deg,#ff8a5b 0%,#ff3d7f 48%,#7b2ff7 100%) fixed}
+.wrap{max-width:600px;margin:0 auto;padding:14px 14px 0;height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;color:#fff}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.25);color:#fff;font:inherit;font-size:30px;font-weight:800;line-height:1;cursor:pointer;transition:opacity .2s,transform .1s;padding-bottom:4px}
+.back:active{transform:scale(.88)}
+.back.off{opacity:0;pointer-events:none}
+h1{flex:1;font-size:26px;font-weight:800;margin:2px 0;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+#cnt{font-size:18px;font-weight:700;background:rgba(255,255,255,.22);padding:.1em .6em;border-radius:99px}
+#cnt:empty{display:none}
+.tabs{display:flex;gap:5px;margin:12px 0 0}
+.tab{flex:1 1 auto;white-space:nowrap;font:inherit;font-size:clamp(13px,3.7vw,15px);font-weight:800;padding:.45em .35em;border-radius:14px;border:none;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;transition:transform .1s}
+.tab:active{transform:scale(.94)}
+.tab.on{background:#fff;color:var(--en);box-shadow:0 4px 0 rgba(90,20,90,.25)}
+.ins{font-size:16px;color:#fff;margin:10px 2px 0}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.3);margin:10px 0 14px;overflow:hidden}
+.fill{height:100%;width:0;background:#ffe259;border-radius:99px;transition:width .4s cubic-bezier(.2,1.4,.4,1)}
+.stage{flex:1;min-height:0;overflow-y:auto;padding:4px 2px 10px}
+.card{background:#fff;border-radius:26px;padding:24px 16px;text-align:center;box-shadow:0 10px 0 rgba(90,20,90,.25),0 18px 40px rgba(60,0,60,.25);animation:in .5s cubic-bezier(.2,1.4,.4,1)}
+.card.out{animation:out .28s ease-in forwards}
+.card.outr{animation:outr .28s ease-in forwards}
+.card.inl{animation:inl .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes in{from{opacity:0;transform:translateX(60px) rotate(3deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes inl{from{opacity:0;transform:translateX(-60px) rotate(-3deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateX(-80px) rotate(-4deg) scale(.9)}}
+@keyframes outr{to{opacity:0;transform:translateX(80px) rotate(4deg) scale(.9)}}
+.pl{font-size:clamp(24px,6.6vw,32px);font-weight:700;color:var(--pl);line-height:1.3}
+.en{display:inline-block;margin-top:16px;font-size:clamp(26px,7.2vw,36px);font-weight:800;color:#fff;background:var(--en);padding:.08em .5em .16em;border-radius:16px;box-shadow:0 5px 0 #4a1aa0;cursor:pointer;animation:boing .6s both}
+.en.lit{background:#8a52f0}
+.flip{perspective:900px;margin-top:22px;cursor:pointer}
+.inner{position:relative;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d;min-height:5.2em}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:14px 12px;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5.6vw,26px);line-height:1.4}
+.f1{background:#faf6ff;color:var(--ink)}
+.f1.lit{background:#efe4ff}
+.f2{background:#e9fff3;color:#0b5c44;transform:rotateY(180deg)}
+.pill{display:inline-block;margin-top:12px;font:inherit;font-size:17px;font-weight:700;padding:.3em 1em;border-radius:99px;border:2px solid #e3d4fb;background:#fff;color:var(--en);cursor:pointer;box-shadow:0 3px 0 #e3d4fb}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e3d4fb}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes boing{0%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.15)}75%{transform:scale(.95)}100%{transform:scale(1)}}
+#foot{flex:none;padding:14px 0 24px}
+.btn{font:inherit;font-size:24px;font-weight:800;width:230px;height:70px;border-radius:22px;border:none;background:linear-gradient(180deg,#fff27a,#ffb347);color:#5a2a00;cursor:pointer;display:block;margin:0 auto;box-shadow:0 8px 0 #d9822b,0 14px 24px rgba(80,0,60,.3);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(7px);box-shadow:0 1px 0 #d9822b,0 4px 8px rgba(80,0,60,.3)}
+.end{font-size:34px;font-weight:800;color:#fff;text-align:center;margin-top:40px;animation:pop .6s cubic-bezier(.2,1.6,.4,1);text-shadow:0 3px 0 rgba(0,0,0,.15)}
+</style></head><body><div class="wrap">
+<div class="top"><button class="back off" id="bk" aria-label="Wstecz">‹</button><h1>Family</h1><span id="cnt"></span></div>
+<div class="tabs" id="tabs"></div>
+<div class="ins" id="ins"></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="stage" id="stage"></div>
+<div id="foot"><button class="btn" id="nx">Start</button></div>
+</div>
+<script>
+const S=[{"t": "Rodzina", "h": "Przetłumacz na angielski i powiedz na głos. Potem kliknij Pokaż.", "I": [["matka", "mother", "My mother lives in a small village.", "Moja matka mieszka w małej wsi."], ["mama", "mum", "Mum makes the best pierogi.", "Mama robi najlepsze pierogi."], ["ojciec", "father", "My father bred pigeons too.", "Mój ojciec też hodował gołębie."], ["tata", "dad", "Dad, can you help me?", "Tato, pomożesz mi?"], ["rodzice", "parents", "My parents come for Christmas Eve.", "Moi rodzice przyjeżdżają na Wigilię."], ["syn", "son", "I smoked the meat with my son.", "Uwędziłem mięso z synem."], ["córka", "daughter", "My daughter works in Kraków.", "Moja córka pracuje w Krakowie."], ["dzieci", "children", "The children are grown up now.", "Dzieci są już dorosłe."], ["mąż", "husband", "Her husband is an engineer.", "Jej mąż jest inżynierem."], ["żona", "wife", "My wife does the shopping.", "Moja żona robi zakupy."], ["siostra", "sister", "My sister has two dogs.", "Moja siostra ma dwa psy."], ["brat", "brother", "My brother lives abroad.", "Mój brat mieszka za granicą."], ["rodzeństwo", "siblings", "Do you have any siblings?", "Masz rodzeństwo?"], ["babcia", "grandmother / grandma", "Grandma tells the best stories.", "Babcia opowiada najlepsze historie."], ["dziadek", "grandfather / grandad / grandpa", "My grandfather was a farmer.", "Mój dziadek był rolnikiem."], ["dziadkowie", "grandparents", "We visit my grandparents every Sunday.", "Co niedzielę odwiedzamy dziadków."], ["wnuczka", "granddaughter", "My granddaughter is three.", "Moja wnuczka ma trzy lata."], ["wnuk", "grandson", "Our grandson loves the pigeons.", "Nasz wnuk uwielbia gołębie."], ["wnuki", "grandchildren", "The grandchildren are coming on Saturday.", "Wnuki przyjeżdżają w sobotę."], ["ciocia, ciotka", "aunt", "My aunt bakes a poppy seed cake.", "Moja ciocia piecze makowiec."], ["wujek", "uncle", "My uncle tells bad jokes.", "Mój wujek opowiada kiepskie dowcipy."], ["kuzyn, kuzynka", "cousin", "My cousin is getting married in May.", "Mój kuzyn żeni się w maju."]]}, {"t": "Teściowie", "h": "Przetłumacz na angielski i powiedz na głos. Potem kliknij Pokaż.", "I": [["teściowie", "in-laws / parents-in-law", "We spend Christmas with my in-laws.", "Święta spędzamy u teściów."], ["teściowa", "mother-in-law", "My mother-in-law makes great bigos.", "Moja teściowa robi świetny bigos."], ["teść", "father-in-law", "My father-in-law helped us build the house.", "Teść pomógł nam zbudować dom."], ["synowa", "daughter-in-law", "Our daughter-in-law is a nurse.", "Nasza synowa jest pielęgniarką."], ["zięć", "son-in-law", "My son-in-law fixed my car.", "Zięć naprawił mi samochód."], ["szwagierka, bratowa", "sister-in-law", "My sister-in-law is coming with the kids.", "Szwagierka przyjeżdża z dziećmi."], ["szwagier", "brother-in-law", "I went fishing with my brother-in-law.", "Byłem na rybach ze szwagrem."]]}, {"t": "Wydarzenia", "h": "Przetłumacz na angielski i powiedz na głos. Potem kliknij Pokaż.", "I": [["zaręczyć się", "get engaged", "They got engaged at Christmas.", "Zaręczyli się w święta."], ["wziąć ślub, pobrać się", "get married", "We got married in 1995.", "Pobraliśmy się w 1995 roku."], ["rozwieść się", "get divorced", "His parents got divorced when he was ten.", "Jego rodzice rozwiedli się, kiedy miał dziesięć lat."], ["zajść w ciążę", "get pregnant", "She got pregnant last summer.", "Zaszła w ciążę zeszłego lata."], ["urodzić dziecko", "have a baby", "My daughter had a baby in March.", "Moja córka urodziła dziecko w marcu."], ["urodzić się", "be born", "I was born in 1970.", "Urodziłem się w 1970 roku."], ["ochrzcić", "christen / baptise", "They christened the baby in May.", "Ochrzcili dziecko w maju."], ["dać dziecku na imię", "name a baby", "They named the baby Zosia.", "Dali dziecku na imię Zosia."], ["dorastać", "grow up", "I grew up in the country.", "Dorastałem na wsi."], ["wychować", "bring up", "My grandparents brought me up.", "Wychowali mnie dziadkowie."], ["być podobnym do", "take after", "My son takes after his mother.", "Mój syn jest podobny do matki."], ["odejść, umrzeć", "pass away", "My grandfather passed away last year.", "Mój dziadek odszedł w zeszłym roku."]]}, {"t": "Więcej", "h": "Przetłumacz na angielski i powiedz na głos. Potem kliknij Pokaż.", "I": [["krewni", "relatives", "All our relatives come for Easter.", "Na Wielkanoc przyjeżdżają wszyscy krewni."], ["bratanek, siostrzeniec", "nephew", "My nephew plays the guitar.", "Mój bratanek gra na gitarze."], ["bratanica, siostrzenica", "niece", "My niece is studying in Warsaw.", "Moja siostrzenica studiuje w Warszawie."], ["prababcia", "great-grandmother", "My great-grandmother lived to ninety-five.", "Moja prababcia dożyła dziewięćdziesięciu pięciu lat."], ["pradziadek", "great-grandfather", "My great-grandfather fought in the war.", "Mój pradziadek walczył na wojnie."], ["bliźniaki", "twins", "My sister has twins.", "Moja siostra ma bliźniaki."], ["jedynak", "only child", "I'm an only child.", "Jestem jedynakiem."], ["ojciec chrzestny", "godfather", "My brother is my son's godfather.", "Mój brat jest ojcem chrzestnym mojego syna."], ["matka chrzestna", "godmother", "Her godmother sent her a present.", "Matka chrzestna wysłała jej prezent."], ["ojczym", "stepfather", "He gets on well with his stepfather.", "Dobrze dogaduje się z ojczymem."], ["macocha", "stepmother", "Cinderella had a wicked stepmother.", "Kopciuszek miał złą macochę."], ["przyrodni brat", "half-brother", "I have a half-brother in Germany.", "Mam przyrodniego brata w Niemczech."], ["wdowa", "widow", "My aunt has been a widow for ten years.", "Moja ciocia od dziesięciu lat jest wdową."], ["wdowiec", "widower", "My neighbour is a widower.", "Mój sąsiad jest wdowcem."], ["narzeczona", "fiancée", "This is my son's fiancée.", "To jest narzeczona mojego syna."], ["narzeczony", "fiancé", "Her fiancé is from Gdańsk.", "Jej narzeczony jest z Gdańska."]]}];const $=id=>document.getElementById(id);
+let s=0,idx=-1,shown=false,cur=null,t2=null,depth=0;
+const I=()=>S[s].I,N=()=>S[s].I.length;
+function stop(){clearTimeout(t2);if(cur){cur.pause();if(cur._off)cur._off();cur=null}}
+function play(k,el,then){stop();const a=new Audio('audio/'+k+'.mp3');cur=a;const off=()=>el&&el.classList.remove('lit');a._off=off;el&&el.classList.add('lit');a.onended=()=>{off();if(then)t2=setTimeout(then,350)};a.onerror=off;a.play().catch(off)}
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function swap(build,dir){const old=$('stage').firstChild;const go=()=>{$('stage').innerHTML='';build()};
+ if(old&&old.classList&&old.classList.contains('card')){old.classList.add(dir<0?'outr':'out');setTimeout(go,260)}else go()}
+function tabs(){$('tabs').querySelectorAll('.tab').forEach((b,k)=>b.classList.toggle('on',k===s));$('ins').textContent=S[s].h}
+function head(){tabs();$('cnt').textContent=idx>=0?(idx+1)+' / '+N():'';$('bk').classList.toggle('off',depth<=0);$('fill').style.width=(idx<0?(idx==-2?100:0):idx/N()*100)+'%'}
+function show(i,dir,open){stop();idx=i;shown=false;head();
+ swap(()=>{const pl=I()[i][0];const c=document.createElement('div');c.className='card'+(dir<0?' inl':'');c.id='card';
+  c.innerHTML='<div class="pl">'+esc(pl)+'</div>';$('stage').append(c);if(open)reveal(true)},dir);
+ $('nx').textContent='Pokaż'}
+function reveal(quiet){const i=idx,[pl,en,ex,expl]=I()[i],c=$('card'),k=s+'_'+i;
+ const e=document.createElement('div');e.className='en';e.textContent=en;e.onclick=()=>play('c'+k,e);
+ const f=document.createElement('div');f.className='flip pop';f.style.animationDelay='.15s';
+ f.innerHTML='<div class="inner"><div class="face f1">'+esc(ex)+'</div><div class="face f2">'+esc(expl)+'</div></div>';
+ const p=document.createElement('button');p.className='pill pop';p.style.animationDelay='.25s';p.textContent='Po polsku';
+ const tog=()=>{f.classList.toggle('on');p.textContent=f.classList.contains('on')?'Po angielsku':'Po polsku'};
+ f.onclick=tog;p.onclick=tog;
+ c.append(e,document.createElement('br'),f,p);
+ const fs=f.querySelectorAll('.face');let h=0;fs.forEach(x=>{x.style.position='relative';h=Math.max(h,x.offsetHeight);x.style.position=''});f.querySelector('.inner').style.minHeight=h+'px';
+ if(!quiet)play('c'+k,e,()=>play('e'+k,fs[0]));
+ shown=true;$('nx').textContent=i==N()-1?'Koniec':'Dalej';$('fill').style.width=((i+1)/N()*100)+'%'}
+function end(){stop();idx=-2;head();swap(()=>{const e=document.createElement('div');e.className='end';e.textContent='Brawo!';$('stage').append(e)});$('nx').textContent='Jeszcze raz'}
+function start(){stop();idx=-1;head();$('stage').innerHTML='';$('nx').textContent='Start'}
+function render(st,dir,open){s=st.s;depth=st.d;if(st.i===-2)end();else if(st.i===-1)start();else show(st.i,dir,open)}
+// Back: every card and tab change is a history step, so the phone's back and the arrow both land here.
+addEventListener('popstate',e=>render(e.state||{s:0,i:-1,d:0},-1,true));
+$('bk').onclick=()=>history.back();
+function go(st){st.d=depth+1;history.pushState(st,'');render(st,1,false)}
+S.forEach((x,k)=>{const b=document.createElement('button');b.className='tab';b.textContent=x.t;b.onclick=()=>{if(k!==s||idx!==0)go({s:k,i:0})};$('tabs').append(b)});
+$('nx').onclick=()=>{
+ if(idx<0){go({s,i:0});return}
+ if(!shown){reveal(false);return}
+ go({s,i:idx==N()-1?-2:idx+1})};
+history.replaceState({s:0,i:-1,d:0},'');head();
+</script><script src="/stats.js" defer></script></body></html>
