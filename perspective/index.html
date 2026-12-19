@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z ODWROTNEJ PERSPEKTYWY</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--eng:#d8d2c2;--dim:#9c9584;--amb:#ffc95c;--ambd:#a8802f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--eng);font-family:'Alegreya',Georgia,serif;-webkit-tap-highlight-color:transparent;min-height:100vh;
+ background:radial-gradient(ellipse at 50% 0%,#3a3e44 0%,#22252a 70%) fixed}
+.wrap{max-width:640px;margin:0 auto;padding:14px 12px 28px}
+.panel{position:relative;background:linear-gradient(180deg,#363a40,#2a2d32);border-radius:18px;padding:16px 14px 18px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.45)}
+.panel:before,.panel:after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#9a9a9a,#4a4a4a);box-shadow:0 1px 0 rgba(255,255,255,.1)}
+.panel:before{left:10px}.panel:after{right:10px}
+h1{text-align:center;font-size:clamp(18px,5.2vw,24px);font-weight:700;letter-spacing:.14em;margin:2px 0 10px;color:var(--eng);
+ text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+.ins{white-space:pre-line;font-size:clamp(14px,3.9vw,16px);line-height:1.4;color:var(--eng);margin:0 2px 12px}
+.row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.tab,.chip{position:relative;flex:1 1 0;padding:9px 6px 9px 22px;border:none;border-radius:10px;font:inherit;font-size:16px;color:var(--eng);
+ background:linear-gradient(180deg,#45494f,#33363b);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #17191c;cursor:pointer;white-space:nowrap;
+ transition:transform .07s,box-shadow .07s}
+.tab:before,.chip:before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#4d3f24}
+.tab.on,.chip.on{color:#fff;transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 #17191c}
+.tab.on:before,.chip.on:before{background:var(--amb);box-shadow:0 0 6px 2px rgba(255,190,80,.7)}
+.disp{background:#14110b;border-radius:12px;box-shadow:inset 0 2px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.07);margin:6px 0 12px;padding:14px 10px}
+.card{background:#f4efe2;color:#2b2a27;border-radius:10px;padding:18px 12px;text-align:center;box-shadow:0 2px 0 #b9b19c,inset 0 0 0 1px #e0d8c3;
+ min-height:120px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;user-select:none}
+.card.back{background:#f3dfa8}
+.sen{font-size:clamp(19px,5.2vw,24px);line-height:1.4}
+.go{display:block;margin:0 auto 4px;padding:10px 34px;border:none;border-radius:10px;font:inherit;font-size:18px;font-weight:700;color:#2b2008;cursor:pointer;
+ background:linear-gradient(180deg,#ffd77e,#e9aa3c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #8a6420}
+.go:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 #8a6420}
+.exs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 0}
+.ex{width:20px;height:20px;border-radius:50%;border:none;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 35%,#6a5530,#3b2f18);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+.ex.on{background:radial-gradient(circle at 35% 35%,#fff1b8,var(--amb));box-shadow:0 0 9px 3px rgba(255,190,80,.7)}
+</style></head><body><div class="wrap"><div class="panel">
+<h1>Z ODWROTNEJ PERSPEKTYWY</h1>
+<div class="ins">Przedstaw sytuację z odwrotnej perspektywy.
+Kliknij zdanie, żeby odwrócić sytuację.</div>
+<div class="row" id="times"></div>
+<div class="row" id="sets"></div>
+<div class="disp"><div class="card" id="card"><div class="sen" id="sen"></div></div></div>
+<button class="go" id="go"></button>
+<div class="exs" id="exs"></div>
+</div></div>
+<script>
+const D={"times": [{"name": "Present", "sets": [{"name": "Simple", "items": [["They make these parts in Germany.", "These parts are made in Germany."], ["Someone cleans the office every evening.", "The office is cleaned every evening."], ["The bank charges a fee for every transfer.", "A fee is charged for every transfer."], ["They speak English everywhere in the hotel.", "English is spoken everywhere in the hotel."], ["The company pays our salaries on the tenth.", "Our salaries are paid on the tenth."], ["They don't allow dogs in the restaurant.", "Dogs aren't allowed in the restaurant."], ["Do they serve breakfast before seven?", "Is breakfast served before seven?"], ["Millions of people watch the final every year.", "The final is watched by millions of people every year."], ["The machine checks every bottle twice.", "Every bottle is checked twice."], ["We recycle all the packaging.", "All the packaging is recycled."]]}, {"name": "Continuous", "items": [["They're repairing the road outside our house.", "The road outside our house is being repaired."], ["Someone is using the meeting room right now.", "The meeting room is being used right now."], ["The police are investigating the incident.", "The incident is being investigated."], ["They're building a new plant next to the river.", "A new plant is being built next to the river."], ["Are they still checking your documents?", "Are your documents still being checked?"]]}, {"name": "Perfect", "items": [["Someone has taken my seat.", "My seat has been taken."], ["They've cancelled the meeting.", "The meeting has been cancelled."], ["The company has hired two new engineers.", "Two new engineers have been hired."], ["Have they fixed the lift yet?", "Has the lift been fixed yet?"], ["They haven't paid the invoice.", "The invoice hasn't been paid."], ["Someone has left the door open again.", "The door has been left open again."], ["They've sold all the tickets.", "All the tickets have been sold."], ["The government has raised taxes again.", "Taxes have been raised again."], ["Somebody has eaten my sandwich!", "My sandwich has been eaten!"], ["Has anyone told her?", "Has she been told?"]]}]}, {"name": "Past", "sets": [{"name": "Simple", "items": [["Someone stole my bike outside work.", "My bike was stolen outside work."], ["They cancelled the flight at the last minute.", "The flight was cancelled at the last minute."], ["My grandfather built this house in 1960.", "This house was built by my grandfather in 1960."], ["They invited us to the opening.", "We were invited to the opening."], ["The storm damaged several roofs.", "Several roofs were damaged by the storm."], ["They didn't tell us about the change.", "We weren't told about the change."], ["Who wrote this report?", "Who was this report written by?"], ["The company fired three managers last year.", "Three managers were fired last year."], ["They delivered the parcel to the wrong address.", "The parcel was delivered to the wrong address."], ["Did they pay you for the extra hours?", "Were you paid for the extra hours?"]]}, {"name": "Continuous", "items": [["They were painting the kitchen when we arrived.", "The kitchen was being painted when we arrived."], ["Someone was following us.", "We were being followed."], ["They were still loading the truck at six.", "The truck was still being loaded at six."], ["The mechanics were repairing my car, so I took the bus.", "My car was being repaired, so I took the bus."], ["They were interviewing candidates all morning.", "Candidates were being interviewed all morning."]]}, {"name": "Perfect", "items": [["When we got back, someone had stolen the car.", "When we got back, the car had been stolen."], ["By the time we arrived, they had sold all the tickets.", "By the time we arrived, all the tickets had been sold."], ["Someone had already booked the room.", "The room had already been booked."], ["They had cancelled the train, so we took a taxi.", "The train had been cancelled, so we took a taxi."], ["Nobody had cleaned the kitchen for weeks.", "The kitchen hadn't been cleaned for weeks."], ["They had told him about the problem earlier.", "He had been told about the problem earlier."], ["Someone had broken the window during the night.", "The window had been broken during the night."], ["Had they checked the parts before shipping?", "Had the parts been checked before shipping?"], ["They had already made the decision.", "The decision had already been made."], ["Someone had left a message on the desk.", "A message had been left on the desk."]]}]}, {"name": "Future", "sets": [{"name": "Simple", "items": [["They'll deliver your order tomorrow.", "Your order will be delivered tomorrow."], ["We'll send you the details by email.", "You'll be sent the details by email."], ["They'll announce the results on Friday.", "The results will be announced on Friday."], ["Someone will meet you at the airport.", "You'll be met at the airport."], ["They won't finish the bridge before 2028.", "The bridge won't be finished before 2028."], ["Will they pay us before Christmas?", "Will we be paid before Christmas?"], ["The new system will replace all the old computers.", "All the old computers will be replaced by the new system."], ["They'll close the road for the marathon.", "The road will be closed for the marathon."], ["Nobody will notice the mistake.", "The mistake won't be noticed."], ["The manager will inform everyone.", "Everyone will be informed by the manager."]]}, {"name": "Perfect", "items": [["They'll have finished the work by Friday.", "The work will have been finished by Friday."], ["By next year, they'll have built the new terminal.", "By next year, the new terminal will have been built."], ["They'll have sold all the flats before the building opens.", "All the flats will have been sold before the building opens."], ["By the time you arrive, we'll have cleaned the house.", "By the time you arrive, the house will have been cleaned."], ["Will they have repaired the car by Monday?", "Will the car have been repaired by Monday?"]]}]}]};
+let t=0,s=0,i=0,back=false,seen=false;
+const $=x=>document.getElementById(x);
+function items(){return D.times[t].sets[s].items}
+function buttons(id,list,on,cls,pick){const r=$(id);r.innerHTML='';list.forEach((x,k)=>{const b=document.createElement('button');
+ b.className=cls+(k==on?' on':'');b.textContent=x.name;b.onclick=()=>pick(k);r.append(b)})}
+function draw(){
+ buttons('times',D.times,t,'tab',k=>{t=k;s=0;i=0;reset()});
+ buttons('sets',D.times[t].sets,s,'chip',k=>{s=k;i=0;reset()});
+ $('sen').textContent=items()[i][back?1:0];
+ $('card').classList.toggle('back',back);
+ $('go').textContent=seen?'Dalej':'Pokaż';
+ const e=$('exs');e.innerHTML='';items().forEach((_,k)=>{const b=document.createElement('button');b.className='ex'+(k==i?' on':'');
+  b.setAttribute('aria-label',String(k+1));b.onclick=()=>{i=k;reset()};e.append(b)})}
+function reset(){back=false;seen=false;draw()}
+$('card').onclick=()=>{back=!back;seen=true;draw()};
+$('go').onclick=()=>{if(!seen){back=true;seen=true;draw()}else{i=(i+1)%items().length;reset()}};
+draw();
+</script>
+<script src="/stats.js" defer></script></body></html>
