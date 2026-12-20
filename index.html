@@ -20,6 +20,7 @@ a.t{text-decoration:none}
 </style></head><body><div class="wrap">
 <h1>ćwiczenia</h1>
 <ul>
+<li><button class="t" data-u="https://phonics-practice.github.io/translate-past/">zdania do tłumaczenia</button><span class="d"></span><a class="o" href="translate-past/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/perspective/">z odwrotnej perspektywy</button><span class="d">19 gru</span><a class="o" href="perspective/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/family/">family</button><span class="d">18 gru</span><a class="o" href="family/" aria-label="otwórz">↗</a></li>
 <li><button class="t" data-u="https://phonics-practice.github.io/who-which/">who or which?</button><span class="d">16 gru</span><a class="o" href="who-which/" aria-label="otwórz">↗</a></li>
@@ -45,7 +46,7 @@ a.t{text-decoration:none}
 </ul>
 </div><div id="msg">skopiowano</div>
 <script>
-const K={"c597": ["who-which/"], "5a5n": ["able", "keepin", "adverbs", "get/"], "sdy9": ["get/", "what"], "hsaf": ["perspective/", "irregular"], "p5dp": ["irregular", "past-forms/"], "6bbt": ["courts", "supposed-be-to/", "transformations/"], "xzwr": ["history", "prosperity"], "7m7d": ["present-simple", "present-work"], "2s9w": ["used-to", "switchboard/"], "9jqh": ["will-would"], "dpnw": ["meeting-chunks"], "daqg": ["as-if"], "m2an": [], "wc93": [], "h5aj": ["family/"], "nqzu": ["irregular"], "kvk6": [], "whzd": []},k=(new URLSearchParams(location.search).get('k')||'').toLowerCase();
+const K={"c597": ["who-which/"], "5a5n": ["able", "keepin", "adverbs", "get/"], "sdy9": ["get/", "what"], "hsaf": ["perspective/", "irregular"], "p5dp": ["irregular", "past-forms/"], "6bbt": ["courts", "supposed-be-to/", "transformations/"], "xzwr": ["history", "prosperity"], "7m7d": ["present-simple", "present-work"], "2s9w": ["used-to", "switchboard/"], "9jqh": ["will-would"], "dpnw": ["meeting-chunks"], "daqg": ["as-if"], "m2an": [], "wc93": ["translate-past/", "past-forms/", "irregular"], "h5aj": ["family/"], "nqzu": ["irregular"], "kvk6": [], "whzd": []},k=(new URLSearchParams(location.search).get('k')||'').toLowerCase();
 if(k&&K[k]){const mine=K[k];document.querySelector('h1').textContent='twoje ćwiczenia';
  document.querySelectorAll('li').forEach(li=>{const a=li.querySelector('.o'),u=a.getAttribute('href');if(!mine.includes(u)){li.remove();return}
   const b=li.querySelector('.t'),n=document.createElement('a');n.className='t';n.href=u+'?k='+k;n.textContent=b.textContent;b.replaceWith(n);a.href=u+'?k='+k});
